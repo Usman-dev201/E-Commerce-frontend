@@ -1,0 +1,39 @@
+/* Base toast styling */
+.Toastify__toast {
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 15px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Success toast */
+.Toastify__toast--success {
+  background: #4caf50 !important; /* green */
+  color: #fff !important;
+}
+
+/* Error toast */
+.Toastify__toast--error {
+  background: #f44336 !important; /* red */
+  color: #fff !important;
+}
+
+/* Warning toast */
+.Toastify__toast--warning {
+  background: #800000 !important;
+  color: #fff !important;
+}
+
+/* Info toast (optional) */
+.Toastify__toast--info {
+  background: #2196f3 !important; /* blue */
+  color: #fff !important;
+}
+
+/* Progress bar styling */
+.Toastify__progress-bar {
+  background: #fff !important; /* white progress bar */
+  height: 4px;
+  border-radius: 4px;
+}
