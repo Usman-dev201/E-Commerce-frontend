@@ -244,18 +244,23 @@ const starCounts = React.useMemo(() => {
   </div>
 
 
+<button
+  className={`vp-add-btn ${product.currentStock === 0 ? "sold-out" : ""}`}
+  onClick={addToCart}
+  disabled={product.currentStock === 0 || isAdded(product.productId)}
+>
+  {product.currentStock === 0
+    ? "Sold Out"
+    : isAdded(product.productId)
+    ? "✔ Added"
+    : "Add to Cart"}
+</button>
 
-      <button
-        className={`vp-add-btn ${product.currentStock === 0 ? "sold-out" : ""}`}
-        onClick={addToCart}
-        disabled={product.currentStock === 0 || isAdded(product.productId)}
-      >
-        {product.currentStock === 0
-          ? "Sold Out"
-          : isAdded(product.productId)
-          ? "✔ Added"
-          : "Add to Cart"}
-      </button>
+{/* Show running subtotal */}
+<div className="vp-subtotal">
+  <p>Subtotal: Rs.{subTotal}</p>
+</div>
+
 
       <p className="vp-back" onClick={() => navigate(-1)}>← Back</p>
     </div>
