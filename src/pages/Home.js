@@ -129,7 +129,12 @@ export default function Home() {
 
   return (
     <div>
-      <TopBar cartOpen={cartOpen} setCartOpen={setCartOpen} />
+     <TopBar
+  cartOpen={cartOpen}
+  setCartOpen={setCartOpen}
+  subTotal={subTotal}
+/>
+
       <Sidebar />
 
       <div className="home-container">
