@@ -160,7 +160,7 @@ export default function Home() {
               <div key={product.productId} className="product-card">
                 {product.imageUrl && product.imageUrl !== "N/A" ? (
                   <img
-                    src={`https://localhost:7020/${product.imageUrl}`}
+                    src={`https://9v75jts3-7020.asse.devtunnels.ms/${product.imageUrl}`}
                     alt={product.productName}
                     className="product-image"
                     onClick={() => navigate(`/product/${product.productId}`)}
