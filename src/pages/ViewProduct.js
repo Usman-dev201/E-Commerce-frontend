@@ -74,52 +74,55 @@ const starCounts = React.useMemo(() => {
 }, [reviews]);
 
   // Add Review
-  const addReview = async () => {
-    if (!user) {
-      toast.warning("Please login to submit a review!");
-      setTimeout(() => navigate("/login"), 1500);
-      return;
-    }
-    if (!reviewComment.trim()) {
-      toast.warning("Please enter a comment!");
-      return;
-    }
+ const addReview = async () => {
+  if (!user) {
+    toast.warning("Please login to submit a review!");
+    setTimeout(() => navigate("/login"), 1500);
+    return;
+  }
+  if (!reviewComment.trim()) {
+    toast.warning("Please enter a comment!");
+    return;
+  }
 
-    try {
-      const today = new Date().toISOString().split("T")[0];
-      const newReview = {
-        Date: today,
-        ProductId: parseInt(productId),
-        UserId: user.userId,
-        Rating: reviewRating,
-        Comments: reviewComment
-      };
+  try {
+    const today = new Date().toISOString().split("T")[0];
+    const newReview = {
+      Date: today,
+      ProductId: parseInt(productId),
+      UserId: user.userId,
+      Rating: reviewRating,
+      Comments: reviewComment
+    };
 
-      const response = await api.post("/Review", [newReview]);
-      const addedReview = response.data[0];
+    const response = await api.post("/Review", [newReview]);
+    const addedReview = response.data[0];
 
-      // Prepend the new review so it shows at the top
-      setReviews(prev => [
-        {
-          ...addedReview,
-          userFullName: `${user.firstName} ${user.lastName}`
-        },
-        ...prev
-      ]);
+    // ✅ Normalize for frontend display
+    const normalizedReview = {
+      userFullName: `${user.firstName} ${user.lastName}`, // use current logged-in user
+      reviewDate: addedReview.ReviewDate || addedReview.reviewDate || today,
+      rating: addedReview.Rating ?? reviewRating,
+      comments: addedReview.Comments ?? reviewComment,
+      replies: addedReview.Replies ?? []
+    };
 
-      setReviewComment("");
-      setReviewRating(5);
-      toast.success("Review added!");
+    // Add to top of reviews list
+    setReviews(prev => [normalizedReview, ...prev]);
 
-      // Update summary after adding new review
-      const summaryResponse = await api.get(`/Review/summary/${productId}`);
-      setReviewSummary(summaryResponse.data);
+    setReviewComment("");
+    setReviewRating(5);
+    toast.success("Review added!");
 
-    } catch (err) {
-      console.error("Error adding review:", err);
-      toast.error("Failed to add review!");
-    }
-  };
+    // Update summary after adding new review
+    const summaryResponse = await api.get(`/Review/summary/${productId}`);
+    setReviewSummary(summaryResponse.data);
+
+  } catch (err) {
+    console.error("Error adding review:", err);
+    toast.error("Failed to add review!");
+  }
+};
 
   // Fetch Product
   useEffect(() => {
@@ -209,7 +212,7 @@ const starCounts = React.useMemo(() => {
   <div className="vp-card">
     <div className="vp-image-box">
       {product.imageUrl ? (
-        <img src={`https://localhost:7020${product.imageUrl}`} alt={product.productName} />
+        <img src={`https://8r0kh9ck-7020.asse.devtunnels.ms${product.imageUrl}`} alt={product.productName} />
       ) : (
         <div className="vp-no-image">No Image</div>
       )}

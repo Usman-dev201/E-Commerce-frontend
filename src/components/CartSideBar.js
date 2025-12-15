@@ -119,7 +119,7 @@ export default function CartSidebar({ isOpen, onClose }) {
                 <li key={item.cartItemId} className="cart-item">
                   {item.imageUrl && item.imageUrl !== "N/A" ? (
                     <img
-                      src={`https://localhost:7020${item.imageUrl}`}
+                      src={`https://localhost:7020/${item.imageUrl}`}
                       alt={item.productName}
                       className="cart-item-img"
                     />

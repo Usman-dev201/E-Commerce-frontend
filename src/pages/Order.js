@@ -481,7 +481,7 @@ if (result.success) {
             <div className="order-item" key={order.cartItemId}>
               <div className="image-wrapper">
                 {order.imageUrl && order.imageUrl !== "N/A" ? (
-                  <img src={`https://localhost:7020${order.imageUrl}`} alt={order.productName} className="product-image" />
+                  <img src={`https://8r0kh9ck-7020.asse.devtunnels.ms${order.imageUrl}`} alt={order.productName} className="product-image" />
                 ) : (
                   <div className="no-image">No Image</div>
                 )}
