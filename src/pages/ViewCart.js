@@ -94,7 +94,7 @@ export default function ViewCart() {
                 return (
                   <li key={item.cartItemId} className="view-cart-item">
                     {item.imageUrl && item.imageUrl !== "N/A" ? (
-                      <img src={`https://9v75jts3-7020.asse.devtunnels.ms${item.imageUrl}`} alt={item.productName} className="view-cart-item-img" />
+                      <img src={`http://localhost:5050/${item.imageUrl}`} alt={item.productName} className="view-cart-item-img" />
                     ) : (
                       <div className="view-cart-no-image">No Image</div>
                     )}

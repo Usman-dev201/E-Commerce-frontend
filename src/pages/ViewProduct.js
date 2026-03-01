@@ -212,7 +212,7 @@ const starCounts = React.useMemo(() => {
   <div className="vp-card">
     <div className="vp-image-box">
       {product.imageUrl ? (
-        <img src={`https://9v75jts3-7020.asse.devtunnels.ms${product.imageUrl}`} alt={product.productName} />
+        <img src={`http://localhost:5050/${product.imageUrl}`} alt={product.productName} />
       ) : (
         <div className="vp-no-image">No Image</div>
       )}

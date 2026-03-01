@@ -13,6 +13,7 @@ const [cartId, setCartId] = useState(0);
 const [availableDiscounts, setAvailableDiscounts] = useState([]);
   const [appliedDiscounts, setAppliedDiscounts] = useState([]); // OrderDiscountCoupon list
 const fetchDiscounts = useCallback(async () => {
+  if (!isAuthenticated) return; // ✅ Only fetch if authenticated
   try {
     const response = await api.get("/Discount");
     const activeDiscounts = response.data.filter(d => d.status === "Active");
@@ -20,7 +21,7 @@ const fetchDiscounts = useCallback(async () => {
   } catch (error) {
     console.error("Failed to fetch discounts:", error);
   }
-}, [api]); // only depends on api
+}, [api, isAuthenticated]); // ✅ Added isAuthenticated dependency
 
   // Apply discount locally
 const applyDiscount = (discount) => {
